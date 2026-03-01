@@ -15,7 +15,7 @@ skip_box = Rect(0,0,150,330)
 
 score = 0
 time_left = 10
-question_file_name = "question.txt"
+question_file_name = "questions.txt"
 marquee_message = ""
 is_game_over = False
 
@@ -40,19 +40,19 @@ def draw():
     screen.draw.filled_rect(marquee_box, "black")
     screen.draw.filled_rect(question_box, "navy blue")
     screen.draw.filled_rect(timer_box, "navy blue")
-    screen.draw.filled.rect(skip_box, "dark green")
+    screen.draw.filled_rect(skip_box, "dark green")
 
     for answer_box in answer_boxes:
         screen.draw.filled_rect(answer_box, "dark orange")
-
+    
     marquee_message = "Welcome To Quiz Master..."
     marquee_message = marquee_message + f"Q: {question_index} of {question_count}"
 
     screen.draw.textbox(marquee_message, marquee_box, color="white")
     screen.draw.textbox(
         str(time_left),timer_box,
-            color="white", shadow=(0.5, 0.5),
-            scolor="dim grey"
+        color="white", shadow=(0.5, 0.5),
+        scolor="dim grey"
     )
     screen.draw.textbox(
         "Skip", skip_box,
@@ -93,7 +93,7 @@ def read_next_question():
     question_index = question_index + 1
     return questions.pop(0).split(",")
 
-
+    
 
 def on_mouse_down(pos):
     index = 1
@@ -104,7 +104,7 @@ def on_mouse_down(pos):
             else:
                 game_over()
         index = index + 1
-
+    
     if skip_box.collidepoint(pos):
         skip_question()
 
@@ -135,6 +135,7 @@ def skip_question():
     else:
         game_over()
 
+
 def update_time_left():
     global time_left
     if time_left:
@@ -147,5 +148,5 @@ read_question_file()
 question = read_next_question()
 clock.schedule_interval(update_time_left, 1)
 
-
 pgzrun.go()
+    
